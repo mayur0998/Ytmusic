@@ -58,7 +58,14 @@ function AppShell() {
     }
     setSearchLoading(false)
     setSearchError(err || null)
-    if (data) setSearch({ ...data, term })
+    if (data) {
+      setSearch({
+        ...data,
+        songs: Array.isArray(data.songs) ? data.songs : [],
+        albums: Array.isArray(data.albums) ? data.albums : [],
+        term: term || data.term,
+      })
+    }
     if (view !== 'search') setView('search')
   }, [view])
 

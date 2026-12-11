@@ -7,7 +7,8 @@ import { HomeSkeleton } from './Skeleton'
 import { TrackRow } from './TrackRow'
 
 function SectionBlock({ section, onPlaySong, onOpenAlbum, activeId }) {
-  const thumbItems = section.contents?.filter((c) => c.thumbnails?.length) ?? []
+  const contents = Array.isArray(section?.contents) ? section.contents : []
+  const thumbItems = contents.filter((c) => c.thumbnails?.length)
 
   if (!thumbItems.length) return null
 
@@ -49,7 +50,7 @@ export function HomeView({ onOpenAlbum }) {
 
   useEffect(() => {
     getHome()
-      .then(setSections)
+      .then((data) => setSections(Array.isArray(data) ? data : []))
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
   }, [])
@@ -69,8 +70,9 @@ export function HomeView({ onOpenAlbum }) {
   return (
     <div className="home-view">
       {sections.map((section) => {
-        const songs = section.contents?.filter((c) => c.type === 'SONG' && c.videoId) ?? []
-        if (songs.length > 0 && section.contents?.length === songs.length) {
+        const contents = Array.isArray(section?.contents) ? section.contents : []
+        const songs = contents.filter((c) => c.type === 'SONG' && c.videoId)
+        if (songs.length > 0 && contents.length === songs.length) {
           return (
             <section key={section.title} className="home-section content-section">
               <div className="section-head">

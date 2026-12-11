@@ -22,7 +22,7 @@ export function SearchBar({ onResults, autoFocus }) {
         const ac = new AbortController()
         abortRef.current = ac
         const list = await getSuggestions(query, ac.signal)
-        setSuggestions(list.slice(0, 8))
+        setSuggestions(Array.isArray(list) ? list.slice(0, 8) : [])
       } catch {
         /* ignore */
       }

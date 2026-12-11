@@ -81,6 +81,7 @@ export function PlayerProvider({ children }) {
   const extendQueueFromUpNext = useCallback(async (videoId) => {
     try {
       const songs = await getUpNext(videoId)
+      if (!Array.isArray(songs) || !songs.length) return
       const tracks = songs.map(trackFromSong)
       setQueue((q) => (q.length ? q : tracks))
     } catch {
