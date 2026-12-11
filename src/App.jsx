@@ -86,7 +86,8 @@ function AppShell() {
         <main className="main">
           {apiOk === false && (
             <p className="banner error">
-              API offline — run <code>npm run dev</code> (starts Vite + server).
+              Music API unreachable — open <code>/api/health</code>. On Vercel, push the{' '}
+              <code>api/</code> folder and redeploy; set <code>YTMUSIC_COOKIES</code> in project env if needed.
             </p>
           )}
 
